@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+open-guardrail
+ollama
+streamlit
+requests
