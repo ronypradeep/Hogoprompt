@@ -95,7 +95,7 @@ ollama list
 ### 1. Clone the repository and enter the folder
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/llm-security-gateway.git
+git clone https://github.com/ronypradeep/llm-security-gateway.git
 cd llm-security-gateway
 ```
 
