@@ -8,7 +8,7 @@ A zero-cost, local LLM security gateway that intercepts prompts before they reac
 User Prompt
     │
     ▼
-Custom Rule Engine (1,000+ weighted regex checks)
+Custom Rule Engine (weighted regex checks)
     │
     ├── Score ≥ 70 ──► BLOCKED (immediate)
     │
@@ -28,7 +28,7 @@ Ollama (llama3.2 local model)
     │
     ▼
 Output Inspection
-    ├── Custom 1,000+ rules on reply
+    ├── Custom rules on reply
     ├── open-guardrail on reply
     └── Harmful output detector (exploits, payloads, malware)
     │
@@ -40,7 +40,7 @@ Streamlit Dashboard (ALLOWED / MASKED / BLOCKED / OUTPUT_BLOCKED)
 
 ## Security Controls
 
-- **Custom Rule Engine (1,000+ checks)**: Weighted regex rules across 11 categories:
+- **Custom Rule Engine**: Weighted regex rules across 11 categories:
   1. System prompt extraction
   2. Instruction override / jailbreak
   3. Role / persona hijack
@@ -74,7 +74,7 @@ Streamlit Dashboard (ALLOWED / MASKED / BLOCKED / OUTPUT_BLOCKED)
 | Layer | Technology |
 |---|---|
 | Backend API | FastAPI, Uvicorn |
-| Guardrails | open-guardrail + 1,000+ custom weighted rules |
+| Guardrails | open-guardrail + custom weighted rules |
 | Local LLM | Ollama (`llama3.2`) |
 | Frontend | Streamlit |
 | HTTP Client | requests |
@@ -95,7 +95,7 @@ ollama list
 ### 1. Clone the repository and enter the folder
 
 ```bash
-git clone https://github.com/ronypradeep/llm-security-gateway.git
+git clone https://github.com/YOUR_USERNAME/llm-security-gateway.git
 cd llm-security-gateway
 ```
 
@@ -183,4 +183,3 @@ llm-security-gateway/
 - Runs completely locally using Ollama; no API keys or paid services are required.
 - `venv/`, `__pycache__/`, and `.streamlit/` are excluded via `.gitignore`.
 - Intended for local testing and portfolio demonstration. Do not scan third-party production systems without authorization.
-- The custom rule layer is designed to catch broad categories of attacks while protecting legitimate benign questions; if you extend it, keep weights and benign hints balanced to avoid false positives.
