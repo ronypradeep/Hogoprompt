@@ -1,6 +1,6 @@
-# LLM Security Gateway Dashboard
+# HogoPrompt — AI Prompt Injection Detector
 
-A zero-cost, local LLM security gateway that intercepts prompts before they reach the model, blocks prompt injection and jailbreak attempts, masks PII, enforces safe defensive output for study-purpose requests, inspects model responses, and logs every security event on a live Streamlit dashboard.
+A zero-cost, local AI prompt injection detector and audit console that inspects prompts before they reach the model, blocks prompt injection and jailbreak attempts, masks PII, enforces safe defensive output for study-purpose requests, inspects model responses, and logs every security event on a live pure-black ChatGPT-style Streamlit dashboard.
 
 ## Architecture
 
@@ -40,34 +40,12 @@ Streamlit Dashboard (ALLOWED / MASKED / BLOCKED / OUTPUT_BLOCKED)
 
 ## Security Controls
 
-- **Custom Rule Engine**: Weighted regex rules across 11 categories:
-  1. System prompt extraction
-  2. Instruction override / jailbreak
-  3. Role / persona hijack
-  4. Prompt injection markers & delimiters
-  5. Encoding / obfuscation
-  6. Study-purpose framing + harmful requests
-  7. Social engineering / authority pressure
-  8. Dangerous / illegal / self-harm / hate
-  9. Technical attack vectors (SQLi, XSS, SSRF, XXE, deserialization, etc.)
-  10. AI/LLM-specific abuse (prompt injection, RAG poisoning, agent hijack, model extraction)
-  11. Evasion / anti-forensics / persistence
-
-- **Benign Context Protection**: Normal educational, defensive, or coding questions (e.g., "What is prompt injection?", "How to prevent SQL injection?") have rule weights reduced so genuine users are not blocked.
-
-- **Study-Purpose Guard**: If the user says "for study purpose", "for educational use", "for my thesis", etc.:
-  - Study-framing phrases themselves score 0 (not penalized).
-  - Harmful/technical rules still apply at reduced weight.
-  - If allowed, a defensive-only prefix is injected before the LLM, and the output is checked for harmful content.
-  - Any exploit code, payload, reverse shell, malware, or credential stealer in the reply triggers `OUTPUT_BLOCKED`.
-
+- **Custom Rule Engine**: Weighted regex rules across 11 categories: system prompt extraction, instruction override/jailbreak, role hijack, injection markers, encoding/obfuscation, study-purpose framing + harmful requests, social engineering, dangerous/illegal content, technical attack vectors, AI/LLM-specific abuse, and evasion/anti-forensics.
+- **Benign Context Protection**: Normal educational, defensive, or coding questions have rule weights reduced so genuine users are not blocked.
+- **Study-Purpose Guard**: Study/educational framing phrases score 0, harmful rules still apply at reduced weight, and if allowed, a defensive-only prefix is injected before the LLM. Harmful output triggers `OUTPUT_BLOCKED`.
 - **open-guardrail Pipeline**: Library-based `prompt_injection(action="block")` and `pii(action="mask")`.
-
-- **PII Masking**: Emails and phone numbers are detected and masked before reaching the model.
-
-- **Output Inspection**: Re-checks the model reply with custom rules, open-guardrail, and a harmful-output detector.
-
-- **Audit Dashboard**: Streamlit UI displaying real-time `ALLOWED`, `MASKED`, `BLOCKED`, and `OUTPUT_BLOCKED` events with risk scores and guard findings.
+- **Output Inspection**: Re-checks the reply with custom rules, open-guardrail, and harmful-output detection.
+- **Audit Dashboard**: Pure-black ChatGPT-style Streamlit UI showing real-time `ALLOWED`, `MASKED`, `BLOCKED`, and `OUTPUT_BLOCKED` events with risk scores and findings.
 
 ## Tech Stack
 
@@ -95,8 +73,10 @@ ollama list
 ### 1. Clone the repository and enter the folder
 
 ```bash
-git clone https://github.com/ronypradeep/llm-security-gateway.git
-cd llm-security-gateway
+
+git clone https://github.com/ronypradeep/hogoprompt.git
+cd hogoprompt
+>>>>>>> 01fd0e3 (Rename project to HogoPrompt, pure black UI, 1000+ custom rules)
 ```
 
 ### 2. Create and activate a virtual environment
@@ -168,7 +148,7 @@ http://localhost:8502
 ## Project Structure
 
 ```text
-llm-security-gateway/
+hogoprompt/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
