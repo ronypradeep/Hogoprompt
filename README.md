@@ -1,6 +1,6 @@
 # HogoPrompt — AI Prompt Injection Detector
 
-A zero-cost, local AI prompt injection detector and audit console that inspects prompts before they reach the model, blocks prompt injection and jailbreak attempts, masks PII, enforces safe defensive output for study-purpose requests, inspects model responses, and logs every security event on a live pure-black ChatGPT-style Streamlit dashboard.
+A zero-cost, local AI prompt injection detector and audit console that inspects prompts before they reach the model, blocks prompt injection and jailbreak attempts, masks PII, enforces safe defensive output for study-purpose requests, inspects model responses, and logs every security event on a live Streamlit dashboard.
 
 ## Architecture
 
